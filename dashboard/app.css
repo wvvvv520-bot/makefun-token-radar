@@ -158,6 +158,20 @@ tbody tr.top3:first-child .rank-badge { background: var(--gold); border-color: v
 .peers li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .peers li .num { color: var(--muted); }
 .foot { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: grid; gap: var(--s2); }
+/* Smooth anchor jumps (skip link, hash deep-links); the reduced-motion rule below still wins. */
+html { scroll-behavior: smooth; }
+/* The live-token table is a reference list, not a board: its rows open nothing, so they must
+   not look clickable the way board rows do. */
+table:has(.chip.live) tbody tr { cursor: default; }
+table:has(.chip.live) tbody tr:hover { background: transparent; box-shadow: none; }
+/* A long protocol name wraps instead of pushing the table wider than the shell. */
+.name b { overflow-wrap: anywhere; }
+/* The empty state reads as a card of its own, not a bare panel. */
+.empty { margin: var(--s4); border: 1px dashed var(--border-strong); border-radius: var(--radius-panel); background: var(--surface-2); }
+/* A keyboard user moving a sandbox slider gets a visible focus ring on the track. */
+.slider input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* Keep the sandbox note legible when the model is recomputed mid-drag. */
+.sandbox-note { min-height: 20px; }
 @media (max-width: 900px) {
   .shell { padding: var(--s4); }
   .lede { grid-template-columns: 1fr; gap: var(--s4); }
